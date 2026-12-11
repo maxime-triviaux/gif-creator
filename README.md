@@ -123,6 +123,24 @@ presse-papier : il suffit de les coller (Cmd-V) dans une conversation ou le Find
 Options utiles : `--avant` et `--apres` pour recaler le passage, `--largeur` et `--fps`
 pour alléger le fichier (défaut : 480 px, 12 images/s).
 
+## Annoter les répliques (essai)
+
+`cli/annotate.py` demande à un LLM quelles répliques d'un épisode marchent comme GIF de réaction,
+avec pour chacune une note de réutilisabilité (1 à 5), une phrase d'usage et des mots-clés
+d'intention. Il passe par Claude Code (`claude`) et Codex (`codex`), connectés à ton abonnement :
+pas de clé API.
+
+```bash
+npm install -g @openai/codex && codex login     # si Codex n'est pas encore installé
+python cli/annotate.py --livre 1 --numero 5                  # Claude et Codex, puis comparaison
+python cli/annotate.py --livre 1 --numero 5 --moteur claude  # un seul moteur
+```
+
+Modèles par défaut : `opus` pour Claude, `gpt-6.2-astra` pour Codex (`--modele-claude`,
+`--modele-codex` pour en changer). Les résultats vont dans `data/annotations/<moteur>/L1E005.json`
+et la comparaison côte à côte dans `data/annotations/comparaison/L1E005.md`. Un épisode déjà annoté
+est repris tel quel ; `--refaire` le relance.
+
 ## API REST (Docker)
 
 `api/` expose la recherche et l'export en GIF sous forme d'API, pour un serveur.
