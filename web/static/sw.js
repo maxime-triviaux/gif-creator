@@ -3,7 +3,7 @@
 // Network first: a new version is picked up at the next launch, without changing this file.
 "use strict";
 
-const CACHE = "kaamelott-gif-web-v1";
+const CACHE = "kaamelott-gif-web-v2";
 const SHELL = ["./", "index.html", "app.js", "style.css", "manifest.webmanifest",
   "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 
