@@ -78,7 +78,7 @@ Puis, pour la lancer :
   `--apres`, `--largeur`).
 - Les GIF copiés restent un jour dans le cache de l'application, puis sont supprimés.
 
-Dans le Dock, l'application prend l'icône `icon.png` (un Graal, à remplacer par n'importe quelle
+Dans le Dock, l'application prend l'icône `icon.png` (le logo Kaamelott GIF, à remplacer par n'importe quelle
 image carrée). Lancée comme script, elle garde le nom « Python » dans la barre de menus de macOS.
 
 ### Installer l'application dans le Dock (macOS)
